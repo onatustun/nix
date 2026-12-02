@@ -2,17 +2,11 @@
   imports = [ (inputs.process-compose-flake.sourceInfo.outPath + "/nix/flake-module.nix") ];
 
   perSystem =
-    {
-      pkgs,
-      lib,
-      config,
-      ...
-    }:
+    { pkgs, lib, ... }:
     let
       dbName = "bambuddy";
       inherit (pkgs.writers) writeNuBin;
       inherit (lib.meta) getExe;
-      inherit (config.packages) bambuddy;
     in
     {
       process-compose.bambuddy-dev = { config, ... }: {
@@ -37,7 +31,15 @@
                 config.services.postgres.pg.connectionURI { inherit dbName; }
               }" | str replace postgres postgresql+asyncpg)
             } {
-              ^${getExe bambuddy}
+              ^${
+                getExe
+                <| pkgs.bambuddy.overrideAttrs (
+                  { src, ... }: {
+                    version = "1.3.2";
+                    src = src.override { hash = "sha256-e+/9EWQ1Peba2a7epk99rAKeN7u9jDrr2ArVvZ/aHek="; };
+                  }
+                )
+              }
             }
           '';
 

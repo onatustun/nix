@@ -4,9 +4,9 @@
       boot.kernelPackages = inputs.chaotic.unrestrictedPackages.${system}.linuxPackages_cachyos;
       programs.gamemode.enable = true;
 
-      services.scx = {
+      services.scx-loader = {
         enable = true;
-        scheduler = "scx_lavd";
+        config.default_sched = "scx_lavd";
       };
 
       home-manager.sharedModules = [ ({ pkgs, ... }: { home.packages = with pkgs; [ prismlauncher ]; }) ];
