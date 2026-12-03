@@ -27,6 +27,7 @@
 
       programs.nushell = {
         enable = true;
+        loadSessionVariables = false;
         environmentVariables = config.home.sessionVariables;
 
         settings = {

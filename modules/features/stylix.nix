@@ -18,6 +18,7 @@
 
       stylix = {
         enable = true;
+        enableReleaseChecks = false;
         polarity = base16.variant;
 
         base16Scheme = base16.palette // {
