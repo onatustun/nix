@@ -93,7 +93,7 @@
 
       topology.self.services.bambuddy = {
         name = "BamBuddy";
-        icon = inputs.self.sourceInfo.outPath + "/assets/bambu.svg";
+        icon = inputs.self + "/assets/bambu.svg";
         info = domain;
       };
     };

@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  imports = [ (inputs.process-compose-flake.sourceInfo.outPath + "/nix/flake-module.nix") ];
+  imports = [ (inputs.process-compose-flake + "/nix/flake-module.nix") ];
 
   perSystem =
     { pkgs, lib, ... }:
@@ -10,7 +10,7 @@
     in
     {
       process-compose.bambuddy-dev = { config, ... }: {
-        imports = [ (inputs.services-flake.sourceInfo.outPath + "/nix/process-compose/default.nix") ];
+        imports = [ (inputs.services-flake + "/nix/process-compose/default.nix") ];
 
         services.postgres.pg = {
           enable = true;

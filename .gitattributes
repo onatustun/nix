@@ -1,5 +1,5 @@
-flake.lock linguist-generated
-assets/*.svg linguist-generated
-modules/targets/*/facter/facter.json linguist-generated
+/.tack/pins.lock.json linguist-generated
+/assets/*.svg linguist-generated
+/modules/targets/*/facter/facter.json linguist-generated
 
-modules/**/*.age binary
+/modules/**/*.age binary

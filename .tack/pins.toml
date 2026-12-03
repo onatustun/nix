@@ -1,0 +1,92 @@
+[tack]
+recomposable = true
+
+[all_follow]
+nixpkgs = ["nixpkgs-lib"]
+systems = "systems"
+
+[omit_inputs]
+names = ["flake-compat"]
+
+[inputs]
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.systems]
+url = "path:./systems.nix"
+type = "fetch"
+
+[inputs.treefmt-nix]
+url = "github:numtide/treefmt-nix"
+type = "fetch"
+
+[inputs.git-hooks]
+url = "github:cachix/git-hooks.nix"
+type = "fetch"
+
+[inputs.make-shell]
+url = "github:nicknovitski/make-shell"
+type = "fetch"
+
+[inputs.process-compose-flake]
+url = "github:platonic-systems/process-compose-flake"
+type = "fetch"
+
+[inputs.services-flake]
+url = "github:juspay/services-flake"
+type = "fetch"
+
+[inputs.nix-topology]
+url = "github:oddlama/nix-topology"
+type = "fetch"
+
+[inputs.zmk-nix]
+url = "github:lilyinstarlight/zmk-nix"
+
+[inputs.deploy-rs]
+url = "github:serokell/deploy-rs"
+
+[inputs.agenix]
+url = "github:ryantm/agenix"
+
+[inputs.disko]
+url = "github:nix-community/disko"
+type = "fetch"
+
+[inputs.nixos-hardware]
+url = "github:nixos/nixos-hardware"
+type = "fetch"
+
+[inputs.chaotic]
+url = "github:chaotic-cx/nyx/nyxpkgs-unstable"
+# Use upstream nixpkgs pins for binary cache hits
+exclude_follow = ["nixpkgs"]
+omit_inputs = ["flake-schemas", "home-manager"]
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+type = "fetch"
+
+[inputs.stylix]
+url = "github:nix-community/stylix"
+follows.flake-parts = "flake-parts"
+omit_inputs = [
+  "base16-fish",
+  "base16-helix",
+  "base16-vim",
+  "firefox-gnome-theme",
+  "nur",
+  "tinted-kitty",
+  "tinted-schemes",
+  "tinted-zed",
+]
+
+[inputs.dms]
+url = "github:duxlabs-dev/dux-shell/stable"
+
+[inputs.helium]
+url = "github:amaanq/helium-flake"

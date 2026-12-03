@@ -20,9 +20,7 @@
             <| mapAttrsToList (const (
               { file, publicKeys }:
               ''
-                "${
-                  file |> toString |> removePrefix (inputs.self.sourceInfo.outPath + "/")
-                }".publicKeys = ${toPretty { } publicKeys};
+                "${file |> toString |> removePrefix (inputs.self + "/")}".publicKeys = ${toPretty { } publicKeys};
               ''
             )) config.flake.secrets
           }
@@ -177,7 +175,7 @@
           };
 
         modules.nixos.agenix = {
-          imports = [ (inputs.agenix.sourceInfo.outPath + "/modules/age.nix") ];
+          imports = [ (inputs.agenix + "/modules/age.nix") ];
           _module.args = { inherit (config) keys; };
         };
       };

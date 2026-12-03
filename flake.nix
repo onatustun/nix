@@ -1,15 +1,15 @@
 {
-  outputs = inputs: import ./outputs.nix inputs;
-
   nixConfig = {
     extra-substituters = [
       "https://nix-community.cachix.org"
+      "https://cache.manic.systems"
       "https://cache.onatustun.com/zmk"
       "https://nyx-cache.chaotic.cx"
     ];
 
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
       "zmk:zQgRE8h8eHNmG2btJWg4p6Hl2tuYwhkmfqsaxC5ju6I="
       "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
     ];
@@ -21,173 +21,27 @@
     ];
   };
 
-  inputs = {
-    nixpkgs = {
-      type = "tarball";
-      url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-    };
-
-    flake-parts = {
-      type = "github";
-      owner = "hercules-ci";
-      repo = "flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
-    };
-
-    systems = {
-      type = "path";
-      path = "./systems.nix";
-      flake = false;
-    };
-
-    treefmt-nix = {
-      type = "github";
-      owner = "numtide";
-      repo = "treefmt-nix";
-      flake = false;
-    };
-
-    git-hooks = {
-      type = "github";
-      owner = "cachix";
-      repo = "git-hooks.nix";
-      flake = false;
-    };
-
-    make-shell = {
-      type = "github";
-      owner = "nicknovitski";
-      repo = "make-shell";
-      flake = false;
-    };
-
-    process-compose-flake = {
-      type = "github";
-      owner = "platonic-systems";
-      repo = "process-compose-flake";
-      flake = false;
-    };
-
-    services-flake = {
-      type = "github";
-      owner = "juspay";
-      repo = "services-flake";
-      flake = false;
-    };
-
-    nix-topology = {
-      type = "github";
-      owner = "oddlama";
-      repo = "nix-topology";
-      flake = false;
-    };
-
-    zmk-nix = {
-      type = "github";
-      owner = "lilyinstarlight";
-      repo = "zmk-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    klotz = {
-      type = "github";
-      owner = "geigeigeist";
-      repo = "zmk-config-klotz";
-      flake = false;
-    };
-
-    deploy-rs = {
-      type = "github";
-      owner = "serokell";
-      repo = "deploy-rs";
-
-      inputs = {
-        flake-compat.follows = "";
-        nixpkgs.follows = "nixpkgs";
-        utils.inputs.systems.follows = "systems";
+  outputs =
+    flakeInputs@{ self, ... }:
+    let
+      tackInputs = (import ./.tack) {
+        inherit flakeInputs;
+        overrides = flakeInputs.tackOverrides or { };
       };
-    };
 
-    agenix = {
-      type = "github";
-      owner = "ryantm";
-      repo = "agenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+      cleanInputs = removeAttrs tackInputs [
+        "__functor"
+        "_meta"
+        "_patched"
+      ];
 
-    disko = {
-      type = "github";
-      owner = "nix-community";
-      repo = "disko";
-      flake = false;
-    };
+      inputs = cleanInputs // {
+        inherit (tackInputs) _meta;
 
-    nixos-hardware = {
-      type = "github";
-      owner = "nixos";
-      repo = "nixos-hardware";
-      flake = false;
-    };
-
-    chaotic = {
-      type = "github";
-      owner = "chaotic-cx";
-      repo = "nyx";
-      ref = "nyxpkgs-unstable";
-
-      inputs = {
-        flake-schemas.follows = "";
-        home-manager.follows = "";
-
-        # Use upstream nixpkgs pins for binary cache hits
-        # nixpkgs.follows = "nixpkgs";
+        self = self // {
+          inputs = cleanInputs;
+        };
       };
-    };
-
-    home-manager = {
-      type = "github";
-      owner = "nix-community";
-      repo = "home-manager";
-      flake = false;
-    };
-
-    stylix = {
-      type = "github";
-      owner = "nix-community";
-      repo = "stylix";
-
-      inputs = {
-        base16-fish.follows = "";
-        base16-helix.follows = "";
-        base16-vim.follows = "";
-        firefox-gnome-theme.follows = "";
-        flake-parts.follows = "flake-parts";
-        nixpkgs.follows = "nixpkgs";
-        nur.follows = "";
-        systems.follows = "systems";
-        tinted-kitty.follows = "";
-        tinted-schemes.follows = "";
-        tinted-zed.follows = "";
-      };
-    };
-
-    dms = {
-      type = "github";
-      owner = "duxlabs-dev";
-      repo = "dux-shell";
-      ref = "stable";
-
-      inputs = {
-        flake-compat.follows = "";
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
-
-    helium = {
-      type = "github";
-      owner = "amaanq";
-      repo = "helium-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
+    in
+    import ./outputs.nix inputs;
 }

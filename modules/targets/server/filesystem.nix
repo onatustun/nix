@@ -5,7 +5,7 @@
       inherit (lib.lists) singleton;
     in
     {
-      imports = [ (inputs.disko.sourceInfo.outPath + "/module.nix") ];
+      imports = [ (inputs.disko + "/module.nix") ];
 
       disko.devices.disk.main = {
         type = "disk";

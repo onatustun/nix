@@ -1,26 +1,28 @@
 *
 
-result*/
-data/
+!/.gitattributes
+!/.gitignore
+!/LICENSE
+!/README.md
 
-.pre-commit-config.yaml
+!/.tack/
+!/.tack/.gitignore
+!/.tack/pins.lock.json
+!/.tack/pins.toml
 
-!assets/
-!assets/*.svg
+!/assets/
+!/assets/*.svg
 
-!modules/
-!modules/**/
-!modules/**/*.age
-!modules/features/*/config/*.yml
-!modules/features/cradio/config/cradio.*
-!modules/features/klotz/config/klotz.*
-!modules/targets/*/facter/facter.json
+!/modules/
+!/modules/**/
+!/modules/**/*.age
+!/modules/features/*/config/*.yml
+!/modules/features/cradio/config/cradio.*
+!/modules/targets/*/facter/facter.json
 
 !*.nix
-agenix-rules.nix
 
-!flake.lock
-!.gitattributes
-!.gitignore
-!LICENSE
-!README.md
+/agenix-rules.nix
+/data/
+/.pre-commit-config.yaml
+/result*/

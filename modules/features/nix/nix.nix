@@ -15,8 +15,8 @@
           ...
         }:
         let
-          inherit (lib.attrsets) mapAttrsToList mapAttrs;
-          inherit (lib.trivial) const;
+          inherit (lib.attrsets) mapAttrsToList mapAttrs isAttrs;
+          inherit (lib.trivial) const flip;
           inherit (lib.lists) singleton;
         in
         {
@@ -46,10 +46,20 @@
 
             registry =
               inputs
+              |> flip removeAttrs [ "_meta" ]
               |> mapAttrs (
-                const (flake: {
-                  inherit flake;
-                })
+                const (
+                  v:
+                  if isAttrs v && (v._type or null) == "flake" then
+                    { flake = v; }
+                  else
+                    {
+                      to = {
+                        type = "path";
+                        path = "${v}";
+                      };
+                    }
+                )
               );
 
             extraOptions = "!include ${config.age.secrets.github-token.path}";

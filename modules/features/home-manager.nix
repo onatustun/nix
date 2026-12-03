@@ -6,7 +6,7 @@
       ...
     }:
     {
-      imports = [ (inputs.home-manager.sourceInfo.outPath + "/nixos/default.nix") ];
+      imports = [ (inputs.home-manager + "/nixos/default.nix") ];
 
       home-manager = {
         backupFileExtension = "hmBackup";

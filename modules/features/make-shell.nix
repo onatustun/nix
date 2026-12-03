@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  imports = [ (inputs.make-shell.sourceInfo.outPath + "/flake-module.nix") ];
+  imports = [ (inputs.make-shell + "/flake-module.nix") ];
 
   perSystem = { pkgs, config, ... }: {
     make-shells.default.stdenv = pkgs.stdenvNoCC;

@@ -88,7 +88,7 @@
 
       topology.self.services.prosody = {
         name = "Prosody XMPP";
-        icon = inputs.self.sourceInfo.outPath + "/assets/prosody.svg";
+        icon = inputs.self + "/assets/prosody.svg";
         info = domain;
       };
     };
