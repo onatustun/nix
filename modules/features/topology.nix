@@ -11,9 +11,9 @@
         inherit (config.flake) nixosConfigurations;
 
         modules = singleton (
-          { lib, ... }:
+          { config, ... }:
           let
-            inherit (lib.topology) mkInternet mkConnection mkRouter;
+            inherit (config.lib.topology) mkInternet mkConnection mkRouter;
           in
           {
             nodes = {
@@ -22,9 +22,13 @@
               router = mkRouter "Vodafone WiFi" {
                 info = "Home Gateway";
 
-                interfaceGroups = singleton [
-                  "lan1"
-                  "wan"
+                interfaceGroups = [
+                  [
+                    "lan1"
+                    "wifi"
+                  ]
+
+                  [ "wan" ]
                 ];
 
                 interfaces = {
@@ -41,10 +45,7 @@
                 deviceType = "switch";
 
                 interfaces = {
-                  uplink = {
-                    network = "home";
-                    physicalConnections = [ (mkConnection "router" "lan1") ];
-                  };
+                  uplink.network = "home";
 
                   eth1 = {
                     network = "home";
