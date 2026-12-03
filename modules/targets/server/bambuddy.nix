@@ -1,7 +1,6 @@
-{ moduleWithSystem, inputs, ... }: {
-  flake.nixosConfigurations.server.module = moduleWithSystem (
-    { config }:
-    { lib, ... }@nixos:
+{ inputs, ... }: {
+  flake.nixosConfigurations.server.module =
+    { lib, pkgs, ... }@nixos:
     let
       inherit (lib.lists) singleton;
       inherit (lib.meta) getExe;
@@ -75,7 +74,7 @@
             User = user;
             Group = group;
             WorkingDirectory = dataDir;
-            ExecStart = getExe config.packages.bambuddy;
+            ExecStart = getExe pkgs.bambuddy;
             Restart = "on-failure";
             RestartSec = "5";
             TimeoutStopSec = "10";
@@ -97,6 +96,5 @@
         icon = inputs.self.sourceInfo.outPath + "/assets/bambu.svg";
         info = domain;
       };
-    }
-  );
+    };
 }

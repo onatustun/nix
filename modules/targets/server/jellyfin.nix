@@ -5,7 +5,7 @@
       forceSSL = true;
 
       locations."/" = {
-        proxyPass = "http://desktop:8096";
+        proxyPass = "http://100.107.93.116:8096";
         proxyWebsockets = true;
       };
     };

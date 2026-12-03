@@ -32,8 +32,11 @@
             authKeyFile = config.age.secrets.tailscale-authkey.path;
             useRoutingFeatures = "both";
             openFirewall = true;
-            extraUpFlags = [ "--ssh" ];
-            extraSetFlags = [ "--advertise-exit-node" ];
+
+            extraUpFlags = [
+              "--ssh"
+              "--advertise-exit-node"
+            ];
           };
         };
 

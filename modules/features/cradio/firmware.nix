@@ -24,7 +24,7 @@
           board = "nice_nano@2.0.0//zmk";
           shield = "cradio_%PART%";
 
-          zephyrDepsHash = "sha256-zDnYk7iavZLcuPRrl8QUMROnvikwBGOrDa5prc2cFtk=";
+          zephyrDepsHash = "sha256-eD55EVsqSupmmEaR/L3z4/3ln5/sVLVJoHOQLuJZh78=";
 
           meta = {
             description = "ZMK firmware for cradio";

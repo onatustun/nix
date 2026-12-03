@@ -5,7 +5,7 @@ in
 {
   flake = { config, ... }: {
     deploy.nodes.server = {
-      hostname = "server";
+      hostname = "159.195.36.147";
 
       profiles.system = {
         sshUser = "root";
