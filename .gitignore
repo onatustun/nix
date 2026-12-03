@@ -17,6 +17,7 @@ data/
 !modules/targets/*/facter/facter.json
 
 !*.nix
+agenix-rules.nix
 
 !flake.lock
 !.gitattributes

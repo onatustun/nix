@@ -12,23 +12,29 @@
       inherit (lib.attrsets) mapAttrsToList;
       inherit (lib.trivial) const;
       inherit (lib.generators) toPretty;
+
+      agenixRules = writeText "secrets.nix" ''
+        {
+          ${
+            concatLines
+            <| mapAttrsToList (const (
+              { file, publicKeys }:
+              ''
+                "${
+                  file |> toString |> removePrefix (inputs.self.sourceInfo.outPath + "/")
+                }".publicKeys = ${toPretty { } publicKeys};
+              ''
+            )) config.flake.secrets
+          }
+        }
+      '';
+
     in
     {
       make-shells.default = {
-        env.RULES = writeText "secrets.nix" ''
-          {
-            ${
-              concatLines
-              <| mapAttrsToList (const (
-                { file, publicKeys }:
-                ''
-                  "${
-                    file |> toString |> removePrefix (inputs.self.sourceInfo.outPath + "/")
-                  }".publicKeys = ${toPretty { } publicKeys};
-                ''
-              )) config.flake.secrets
-            }
-          }
+        shellHook = ''
+          cp -f ${agenixRules} agenix-rules.nix
+          chmod u+w agenix-rules.nix
         '';
 
         packages = [ inputs'.agenix.packages.agenix ];
